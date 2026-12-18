@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050506">
+<title>А-принт | Dark Side</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px 15px;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 20%, #321014 0%, transparent 45%),
+    #050506;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 30px 23px 24px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #171719, #090909);
+  border: 1px solid #393033;
+  box-shadow: 0 0 50px rgba(255,0,35,.12);
+  overflow: hidden;
+  position: relative;
+}
+
+.card:before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  background: #ff102e;
+  box-shadow: 0 0 15px #ff102e, 0 0 35px #ff102e;
+}
+
+.brand {
+  text-align: center;
+}
+
+.emblem {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  font-size: 47px;
+  font-weight: 900;
+  color: #eee;
+  background: linear-gradient(145deg, #343438, #09090b);
+  border: 2px solid #686064;
+  box-shadow: 0 0 25px rgba(255,0,35,.18),
+              inset 0 0 20px #000;
+  text-shadow: 0 0 12px #ff1835;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: #f2eeee;
+  text-shadow: 0 2px 12px #000;
+}
+
+h1 span {
+  color: #f51c38;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #a7a0a2;
+  text-transform: uppercase;
+}
+
+.location {
+  margin-top: 18px;
+  padding: 10px;
+  border: 1px solid #353033;
+  border-radius: 8px;
+  color: #b7afb2;
+  font-size: 11px;
+  background: #101012;
+}
+
+.section-title {
+  margin: 30px 0 13px;
+  color: #9e9296;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 55px;
+  padding: 15px;
+  margin-bottom: 11px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: .2s ease;
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.btn-review {
+  color: white;
+  background: linear-gradient(110deg, #a60019, #ed102d);
+  border: 1px solid #ff4058;
+  box-shadow: 0 0 14px rgba(255,0,40,.16);
+}
+
+.btn-review:hover {
+  box-shadow: 0 0 24px rgba(255,0,40,.45);
+  filter: brightness(1.15);
+}
+
+.arrow {
+  font-size: 20px;
+  color: #ffd9df;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row .btn {
+  flex: 1;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.btn-tg {
+  background: #13212a;
+  color: #55c5fa;
+  border: 1px solid #24546a;
+}
+
+.btn-wa {
+  background: #12251a;
+  color: #55df86;
+  border: 1px solid #28643c;
+}
+
+.btn-contact {
+  justify-content: flex-start;
+  background: linear-gradient(110deg, #1d1b1d, #101012);
+  color: #eee;
+  border: 1px solid #383235;
+}
+
+.btn-contact:hover {
+  border-color: #9c2637;
+}
+
+.icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #292326;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #91878a;
+  text-transform: uppercase;
+}
+
+.contact-value {
+  font-size: 14px;
+}
+
+.info {
+  margin-top: 22px;
+  padding: 20px 14px;
+  text-align: center;
+  background: linear-gradient(135deg, #260d13, #120b0d);
+  border: 1px solid #65202d;
+  border-radius: 12px;
+  box-shadow: inset 0 0 25px rgba(255,0,30,.05);
+}
+
+.info-icon {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.info strong {
+  display: block;
+  color: #ff5269;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.info p {
+  color: #b7a9ac;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.slogan {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #e23b50;
+  text-shadow: 0 0 10px #ff001e;
+}
+
+.footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #665c60;
+}
+
+@media (hover:hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="card">
+
+  <header class="brand">
+    <div class="emblem">А</div>
+
+    <h1>А<span>-</span>ПРИНТ</h1>
+
+    <p class="subtitle">
+      Рекламно-производственная компания
+    </p>
+
+    <div class="location">
+      📍 НОВОСИБИРСК · КРАСНЫЙ ПРОСПЕКТ, 153Б
+    </div>
+  </header>
+
+  <div class="section-title">
+    ★ Ваша оценка имеет силу
+  </div>
+
+  <a class="btn btn-review"
+     href="https://2gis.ru/novosibirsk/firm/70000001025403973/tab/reviews?writeReview"
+     target="_blank" rel="noopener">
+    <span>✦ ОТЗЫВ В 2ГИС</span>
+    <span class="arrow">→</span>
+  </a>
+
+  <a class="btn btn-review"
+     href="https://yandex.ru/maps/org/a_print/233173619940/reviews/?ll=82.907154%2C55.055713&z=14"
+     target="_blank" rel="noopener">
+    <span>✦ ОТЗЫВ В ЯНДЕКС КАРТАХ</span>
+    <span class="arrow">→</span>
+  </a>
+
+  <div class="section-title">
+    Связь с нашей стороной
+  </div>
+
+  <div class="row">
+    <a class="btn btn-tg"
+       href="https://t.me/atlantprint"
+       target="_blank" rel="noopener">
+      ✈ TELEGRAM
+    </a>
+
+    <a class="btn btn-wa"
+       href="https://wa.me/79139177500"
+       target="_blank" rel="noopener">
+      ◉ WHATSAPP
+    </a>
+  </div>
+
+  <a class="btn btn-contact" href="tel:+79139177500">
+    <span class="icon">☎</span>
+    <span>
+      <span class="contact-label">Прямая связь</span>
+      <span class="contact-value">+7 913 917 75 00</span>
+    </span>
+  </a>
+
+  <a class="btn btn-contact" href="mailto:atlant_print@mail.ru">
+    <span class="icon">✉</span>
+    <span>
+      <span class="contact-label">Галактическая почта</span>
+      <span class="contact-value">atlant_print@mail.ru</span>
+    </span>
+  </a>
+
+  <div class="info">
+    <div class="info-icon">⚡</div>
+    <strong>ДА БУДЕТ С ВАМИ КАЧЕСТВО!</strong>
+    <p>
+      Ваша оценка — наша сила.
+      Оставьте отзыв о нашей работе.
+      Мы ценим каждого клиента!
+    </p>
+  </div>
+
+  <div class="slogan">
+    MAY THE PRINT BE WITH YOU
+  </div>
+
+  <footer class="footer">
+    А-ПРИНТ · НОВОСИБИРСК
+  </footer>
+
+</main>
+</body>
+</html>
